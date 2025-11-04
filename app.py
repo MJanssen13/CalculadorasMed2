@@ -987,51 +987,53 @@ def pagina_resumo():
 
 def initialize_session_state():
     """Define todos os valores possíveis no state para evitar erros na primeira execução."""
-    params = {
-        # Dados demográficos e vitais - iniciando em branco
-        "sex": "Feminino", 
-        "age": None, 
-        "weight": None, 
-        "height_cm": None,
-        
-        # Dados laboratoriais - iniciando em branco
-        "creatinine": None,
-        "bilirubin": None,
-        "albumin": None,
-        "sodium": None,
-        "inr": None,
-        "platelets": None,
-        "ast": None,
-        "alt": None,
-        
-        # Dados metabólicos e de risco - iniciando em branco
-        "tc": None,
-        "hdl": None,
-        "sbp": None,
-        "glucose_fasting": None,
-        "insulin_fasting": None,
-        "uacr_val": None,
-        "hba1c_val": None,
-        
-        # Histórico clínico (booleanos)
-        "dm": False, 
-        "smoking": False, 
-        "bptreat": False, 
-        "statin": False,
-        "dialise": False,
-        
-        # Sintomas (seleção)
-        "ascites": "Ausente", 
-        "encephalopathy": "Ausente",
-        "mmrc_score": "Grau 0: Dispneia apenas com exercício intenso",
-        
-        # Questionário CAT
-        "cat_1": 0, "cat_2": 0, "cat_3": 0, "cat_4": 0, 
-        "cat_5": 0, "cat_6": 0, "cat_7": 0, "cat_8": 0
-    }
-    for key, default_value in params.items():
-        if key not in st.session_state:
-            st.session_state[key] = default_value
+    if 'initialized' not in st.session_state:
+        st.session_state.initialized = True
+        params = {
+            # Dados demográficos e vitais - iniciando em branco
+            "sex": "Feminino",
+            "age": None,
+            "weight": None,
+            "height_cm": None,
+
+            # Dados laboratoriais - iniciando em branco
+            "creatinine": None,
+            "bilirubin": None,
+            "albumin": None,
+            "sodium": None,
+            "inr": None,
+            "platelets": None,
+            "ast": None,
+            "alt": None,
+
+            # Dados metabólicos e de risco - iniciando em branco
+            "tc": None,
+            "hdl": None,
+            "sbp": None,
+            "glucose_fasting": None,
+            "insulin_fasting": None,
+            "uacr_val": None,
+            "hba1c_val": None,
+
+            # Histórico clínico (booleanos)
+            "dm": False,
+            "smoking": False,
+            "bptreat": False,
+            "statin": False,
+            "dialise": False,
+
+            # Sintomas (seleção)
+            "ascites": "Ausente",
+            "encephalopathy": "Ausente",
+            "mmrc_score": "Grau 0: Dispneia apenas com exercício intenso",
+
+            # Questionário CAT
+            "cat_1": 0, "cat_2": 0, "cat_3": 0, "cat_4": 0,
+            "cat_5": 0, "cat_6": 0, "cat_7": 0, "cat_8": 0
+        }
+        for key, default_value in params.items():
+            if key not in st.session_state:
+                st.session_state[key] = default_value
 
 def main():
     """Função principal que desenha o app."""
